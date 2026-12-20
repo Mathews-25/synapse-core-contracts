@@ -186,6 +186,11 @@ pub enum ContractError {
     RelayThresholdNotSet = 26,
     /// `quorum_met` failed: fewer valid signers than the threshold (issue #563).
     InsufficientRelaySigners = 27,
+    /// A checked storage accessor found no value for the requested `DataKey`
+    /// variant (issue #578). Returned by the `*_checked` accessors in
+    /// `src/storage.rs` so callers can distinguish "not set" from a storage
+    /// read failure.
+    UnknownDataKey = 28,
     AlreadyInitialised = 1,
     NotInitialised = 2,
     Unauthorized = 3,
