@@ -211,3 +211,45 @@ pub enum ContractError {
     /// be at least 1 so `quorum_met` cannot be trivially satisfied.
     InvalidThreshold = 25,
 }
+
+impl core::fmt::Display for ContractError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let msg = match self {
+            ContractError::ZeroAmount => "amount must be greater than zero",
+            ContractError::AmountExceedsCeiling => "amount exceeds the allowed ceiling",
+            ContractError::TagLimitExceeded => "too many tags for transaction",
+            ContractError::InvalidTagCharacter => "tag contains an invalid character",
+            ContractError::NotAdmin => "caller is not the admin",
+            ContractError::NotRelayOrAdmin => "caller is neither relay nor admin",
+            ContractError::NotPendingAdmin => "caller is not the pending admin",
+            ContractError::NotGuardian => "caller is not the guardian",
+            ContractError::NoPendingAdmin => "no admin transfer is pending",
+            ContractError::ContractPaused => "contract is paused",
+            ContractError::AlreadyExists => "entity already exists",
+            ContractError::NotFound => "entity not found",
+            ContractError::NotInitialised => "contract is not initialised",
+            ContractError::InsufficientTreasuryBalance => "insufficient treasury balance",
+            ContractError::TreasuryNotInitialized => "treasury is not initialized",
+            ContractError::InvalidTag(_) => "tag failed validation",
+            ContractError::NoRelaySigners => "no relay signers are registered",
+            ContractError::RelayThresholdNotSet => "relay threshold is not set",
+            ContractError::InsufficientRelaySigners => "insufficient relay signers",
+            ContractError::UnknownDataKey => "unknown data key",
+            ContractError::AlreadyInitialised => "contract is already initialised",
+            ContractError::Unauthorized => "caller is not authorized",
+            ContractError::InvalidAmount => "invalid amount",
+            ContractError::InvalidAsset => "invalid asset",
+            ContractError::InvalidAccount => "invalid account",
+            ContractError::InvalidTransactionId => "invalid transaction id",
+            ContractError::InvalidIdempotencyKey => "invalid idempotency key",
+            ContractError::InvalidCallbackStatus => "invalid callback status",
+            ContractError::DuplicateRequest => "duplicate request",
+            ContractError::TransactionNotFound => "transaction not found",
+            ContractError::NotRelaySigner => "caller is not a relay signer",
+            ContractError::StorageError => "storage error",
+            ContractError::InvalidThreshold => "invalid threshold",
+            ContractError::DuplicateRelaySigner => "duplicate relay signer",
+        };
+        f.write_str(msg)
+    }
+}
